@@ -1,0 +1,17 @@
+{
+  "drinkType": "cappuccino",
+  "size": "large",
+  "milk": "oat milk",
+  "extras": [
+    "whipped cream"
+  ],
+  "name": "Steve",
+  "timeline": [
+    {
+      "timestamp": "2025-11-23T18:30:04.982999",
+      "event": "Order confirmed"
+    }
+  ],
+  "orderId": "20251123183004",
+  "timestamp": "2025-11-23T18:30:04.982999"
+}
