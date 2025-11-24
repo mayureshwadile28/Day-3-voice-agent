@@ -1,0 +1,30 @@
+[
+  {
+    "goal": "Complete final 10% of college assignment",
+    "priority": "High",
+    "target_date": "2025-11-25",
+    "status": "Not started",
+    "timestamp": "2025-11-24T22:28:07.590301",
+    "type": "goal"
+  },
+  {
+    "task": "Take a walk to clear head",
+    "due_date": "2025-11-24T23:00:00",
+    "notes": "Important for stress relief and mental clarity.",
+    "status": "pending",
+    "timestamp": "2025-11-24T22:28:53.407510",
+    "type": "reminder"
+  },
+  {
+    "timestamp": "2025-11-24T22:30:33.217937",
+    "mood": "Stressed and Tired",
+    "objectives": [
+      "Complete final 10% of college assignment",
+      "Take a walk to clear head"
+    ],
+    "summary": "Steve is feeling mentally stressed and physically tired due to lack of sleep and college assignment pressure. His main objective is to complete the final 10% of a college assignment, and he plans to take a walk tonight at 11 PM to clear his head.",
+    "advice": "Prioritize that walk tonight for mental clarity and stress relief. Even with the final push, try to incorporate short breaks to avoid burnout. Once this assignment is done, consider dedicating some time to catching up on sleep.",
+    "type": "checkin",
+    "disclaimer": "This is general wellness advice only, not medical advice."
+  }
+]

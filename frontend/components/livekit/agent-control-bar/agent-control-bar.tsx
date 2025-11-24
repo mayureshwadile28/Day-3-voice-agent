@@ -89,7 +89,7 @@ export function AgentControlBar({
     <div
       aria-label="Voice assistant controls"
       className={cn(
-        'bg-gradient-to-r from-purple-900/60 via-violet-900/60 to-indigo-900/60 backdrop-blur-xl border-purple-400/30 flex flex-col rounded-[31px] border p-3 shadow-[0_0_40px_-15px_rgba(168,85,247,0.4)]',
+        'bg-white/95 backdrop-blur-xl border-teal-200/50 flex flex-col rounded-[31px] border-2 p-3 shadow-[0_0_40px_-15px_rgba(20,184,166,0.15)]',
         className
       )}
       {...props}

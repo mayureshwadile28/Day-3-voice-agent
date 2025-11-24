@@ -30,7 +30,7 @@ export function Receipt({ order, open, onClose }: ReceiptProps) {
                 <div className="flex items-center justify-between mb-8">
                     <h2 className="text-2xl font-bold text-green-800 flex items-center gap-2">
                         <Coffee className="w-6 h-6 text-green-700" />
-                        Carbucks
+                        Wellness Log
                     </h2>
                     <button
                         onClick={onClose}

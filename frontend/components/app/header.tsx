@@ -7,7 +7,7 @@ export function Header() {
                 <div className="bg-green-700 p-2 rounded-full text-white">
                     <Coffee className="w-5 h-5" />
                 </div>
-                <h1 className="text-xl font-bold text-green-900 tracking-tight">Carbucks</h1>
+                <h1 className="text-xl font-bold text-green-900 tracking-tight">Wellness Companion</h1>
             </div>
         </div>
     );

@@ -13,6 +13,8 @@ dependencies = [
     "livekit-murf>=0.1.0",
     "livekit-plugins-noise-cancellation~=0.2",
     "python-dotenv",
+    "notion-client",
+    "python-dateutil",
 ]
 
 [dependency-groups]

@@ -6,8 +6,7 @@ import type { AppConfig } from '@/app-config';
 import { ChatTranscript } from '@/components/app/chat-transcript';
 import { PreConnectMessage } from '@/components/app/preconnect-message';
 import { CustomLayout } from '@/components/app/custom-layout';
-import { Receipt } from '@/components/app/receipt';
-import { OrderEntrySidebar } from '@/components/app/order-entry-sidebar';
+
 import { Background } from '@/components/app/background';
 import { Header } from '@/components/app/header';
 import {
@@ -55,7 +54,7 @@ export function Fade({ top = false, bottom = false, className }: FadeProps) {
   return (
     <div
       className={cn(
-        'pointer-events-none h-12 bg-gradient-to-b from-purple-50 to-transparent',
+        'pointer-events-none h-12 bg-gradient-to-b from-slate-50 to-transparent',
         top && 'bg-gradient-to-b',
         bottom && 'bg-gradient-to-t',
         className
@@ -77,10 +76,6 @@ export const SessionView = ({
   const room = useRoomContext();
   const messages = useChatMessages();
   const [chatOpen, setChatOpen] = useState(false);
-  const [order, setOrder] = useState(null);
-  const [orderInProgress, setOrderInProgress] = useState<any>(null);
-  const [showReceipt, setShowReceipt] = useState(false);
-  const [showOrderEntry, setShowOrderEntry] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const controls: ControlBarControls = {
@@ -99,33 +94,6 @@ export const SessionView = ({
       scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
     }
   }, [messages]);
-
-  useEffect(() => {
-    if (!room) return;
-
-    const handleDataPacket = (payload: Uint8Array, participant: any, kind: any) => {
-      try {
-        const str = new TextDecoder().decode(payload);
-        const data = JSON.parse(str);
-        if (data.type === 'ORDER_IN_PROGRESS') {
-          setOrderInProgress(data.data);
-          setShowOrderEntry(true);
-          setShowReceipt(false);
-        } else if (data.type === 'ORDER_CONFIRMED') {
-          setOrder(data.data);
-          setShowOrderEntry(false);
-          setShowReceipt(true);
-        }
-      } catch (e) {
-        console.error('Failed to parse data packet', e);
-      }
-    };
-
-    room.on(RoomEvent.DataReceived, handleDataPacket);
-    return () => {
-      room.off(RoomEvent.DataReceived, handleDataPacket);
-    };
-  }, [room]);
 
   return (
     <section className="bg-transparent relative z-10 h-full w-full overflow-hidden" {...props}>
@@ -150,21 +118,7 @@ export const SessionView = ({
       </div>
 
       {/* Custom Layout */}
-      <CustomLayout chatOpen={chatOpen} />
-
-      {/* Order Entry Sidebar (Left) */}
-      <OrderEntrySidebar
-        orderData={orderInProgress || {}}
-        open={showOrderEntry}
-        onClose={() => setShowOrderEntry(false)}
-      />
-
-      {/* Receipt Sidebar (Right) */}
-      <Receipt
-        order={order}
-        open={showReceipt}
-        onClose={() => setShowReceipt(false)}
-      />
+      <CustomLayout />
 
       {/* Bottom */}
       <MotionBottom
@@ -174,7 +128,7 @@ export const SessionView = ({
         {appConfig.isPreConnectBufferEnabled && (
           <PreConnectMessage messages={messages} className="pb-4" />
         )}
-        <div className="relative mx-auto max-w-2xl pb-3 md:pb-12 bg-gradient-to-r from-purple-950/40 via-violet-950/40 to-indigo-950/40 backdrop-blur-xl rounded-t-3xl border-t border-purple-400/30 shadow-[0_-10px_40px_-15px_rgba(168,85,247,0.3)]">
+        <div className="relative mx-auto max-w-2xl pb-3 md:pb-12 bg-transparent">
           <AgentControlBar controls={controls} onChatOpenChange={setChatOpen} />
         </div>
       </MotionBottom>
